@@ -15,7 +15,8 @@ FILES = ["app.js", "styles.css"]
 
 def tag(name):
     with open(os.path.join(ROOT, name), "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()[:8]
+        # CRLF -> LF: на Windows git может отдать файл с CRLF, а на сайте он с LF
+        return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 
 def main():
